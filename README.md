@@ -62,3 +62,17 @@ The scripts were source-reviewed during this update. They were not runtime-teste
 ## Author
 
 Dewald Pretorius — L2 IT Support Engineer
+
+## Per-DC replication diagnostics
+
+```powershell
+.\Invoke-ADReplicationDetail.ps1 -Server dc01.contoso.example -OutputPath C:\SecureReports -WarnAfterHours 24
+```
+
+Inbound partner metadata across naming contexts, failures, queue operations and configurable last-success age flags. Threshold is a triage heuristic, not a replication SLA. Zero inbound partners can be normal in a single-DC domain.
+
+Requires Windows PowerShell 5.1, RSAT ActiveDirectory and appropriate read permissions; optional checks may require additional Microsoft modules. Reports contain sensitive directory metadata; use an access-controlled local output folder and do not commit reports. The script returns exit code 2 if a collected check errors; terminating prerequisites fail separately. `Collected` means evidence was retrieved, not that a check passed. Omitted optional checks are not assessed. Existing audit and repair entry points are unchanged.
+
+Design inspiration: [ADEssentials](https://github.com/EvotecIT/ADEssentials). This implementation uses native Microsoft cmdlets; no upstream source or automatic third-party installation is included.
+
+Validation: run in an authorised Windows AD lab with a reachable DC and repeat with denied access/unreachable DC. Review partial error reporting and confirm no directory changes. Live AD validation is required before production use.
